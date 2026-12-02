@@ -44,3 +44,21 @@ fig.tight_layout()
 fig.savefig(charts / "01_library.png", dpi=150)
 plt.close(fig)
 
+# Задание 2. Выбор факультативов
+fig, ax = plt.subplots(figsize=(8, 4))
+plot_courses(ax)
+fig.tight_layout()
+fig.savefig(charts / "02_courses.png", dpi=150)
+plt.close(fig)
+
+# Задание 3. Время на дорогу
+fig, ax = plt.subplots(figsize=(8, 4))
+ax.hist(travel_minutes, bins=6, edgecolor="white")
+ax.set_title("Время на дорогу до университета")
+ax.set_xlabel("Время, мин")
+ax.set_ylabel("Число студентов")
+ax.set_axisbelow(True)
+ax.grid(axis="y", alpha=0.35)
+fig.tight_layout()
+fig.savefig(charts / "03_travel_time.png", dpi=150)
+plt.close(fig)
