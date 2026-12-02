@@ -23,8 +23,8 @@ test_score = [42, 47, 51, 56, 58, 64, 67, 71, 74, 81]
 def plot_library(ax):
     ax.plot(days, visitors, marker='o')
     ax.set_title('Посещение библиотеки за недедлю')
-    ax.set_xlable('День недели')
-    ax.set_ytable('Поситители, чел.')
+    ax.set_xlabel('День недели')
+    ax.set_ylabel('Поситители, чел.')
     ax.grid(alpha=0.35)
 
 def plot_courses(ax):
@@ -43,3 +43,4 @@ plot_library(ax)
 fig.tight_layout()
 fig.savefig(charts / "01_library.png", dpi=150)
 plt.close(fig)
+
