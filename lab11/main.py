@@ -27,3 +27,13 @@ def plot_library(ax):
     ax.set_ytable('Поситители, чел.')
     ax.grid(alpha=0.35)
 
+def plot_courses(ax):
+    bars = ax.bar(courses, students, color='tab:green')
+    ax.bar_label(bars, padding=3)
+    ax.set_title('Запись на факультативы')
+    ax.set_xlabel('Факультатив')
+    ax.set_ylabel('Студенты, чел.')
+    ax.set_ylim(0,40)
+    ax.set_axisbelow(True)
+    ax.grid(axis='y', alpha=0.35)
+
