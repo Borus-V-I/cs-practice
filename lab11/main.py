@@ -37,3 +37,9 @@ def plot_courses(ax):
     ax.set_axisbelow(True)
     ax.grid(axis='y', alpha=0.35)
 
+# Задание 1. Посещения библиотеки
+fig, ax = plt.subplots(figsize=(8, 4))
+plot_library(ax)
+fig.tight_layout()
+fig.savefig(charts / "01_library.png", dpi=150)
+plt.close(fig)
