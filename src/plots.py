@@ -44,3 +44,31 @@ def plot_monthly(monthly, output_dir):
     ax.set_ylim(0, max(rides) * 1.17)
     fig.savefig(output_dir / "monthly.png", dpi=160)
     plt.close(fig)
+
+
+def plot_day_types(groups, output_dir):
+    keys = sorted(groups, reverse=True)
+    means = [groups[key]["per_day"] for key in keys]
+    fig, ax = new_chart("Сколько поездок приходится на один день",
+                        "Тип дня", "Среднее число поездок в день")
+    bars = ax.bar([DAY_TYPES[key] for key in keys], means,
+                  color=[COLORS[key] for key in keys], width=0.58)
+    labels = [f"{value:,.1f}".replace(",", " ").replace(".", ",") for value in means]
+    ax.bar_label(bars, labels=labels, padding=6, fontsize=11)
+    ax.set_ylim(0, max(1, max(means) * 1.16))
+    fig.savefig(output_dir / "day_types.png", dpi=160)
+    plt.close(fig)
+
+
+def plot_distribution(rows, output_dir):
+    rides = [row["cnt"] for row in rows]
+    mean = sum(rides) / len(rides)
+    fig, ax = new_chart("Как распределено дневное число поездок", "Поездки за день", "Число дней")
+    bins = range(0, max(rides) + 501, 500)
+    ax.hist(rides, bins=bins, color=COLORS[1], edgecolor="white")
+    ax.axvline(mean, color=COLORS[0], linestyle="--", linewidth=2,
+               label="Среднее за день")
+    ax.legend(frameon=False)
+    ax.xaxis.set_major_formatter(FuncFormatter(thousands))
+    fig.savefig(output_dir / "distribution.png", dpi=160)
+    plt.close(fig)
