@@ -1,5 +1,7 @@
 """Расчёты для исследования спроса на велосипеды."""
 
+import numpy as np
+
 from load_data import DAY_TYPES, PROJECT_DIR, load_data
 
 
@@ -75,11 +77,31 @@ def analysis_lines(rows, monthly, groups):
     return lines
 
 
+def numpy_lines(rows):
+    values = np.array([row["cnt"] for row in rows])
+    mean_value = values.mean()
+    above_average = values[values > mean_value]
+
+    table = np.array([[row["casual"], row["registered"]] for row in rows])
+    return [
+        "",
+        "NumPy",
+        f"Форма массива cnt: {values.shape}",
+        f"Среднее: {number(mean_value, 2)}",
+        f"Максимум: {number(values.max())}",
+        f"Дней строго выше среднего: {len(above_average)}",
+        f"Форма таблицы (casual, registered): {table.shape}",
+        "Первые три строки и два столбца:",
+        str(table[:3, :2]),
+    ]
+
+
 def main():
     rows = load_data()
     monthly = rides_by_month(rows)
     groups = day_type_summary(rows)
     lines = analysis_lines(rows, monthly, groups)
+    lines.extend(numpy_lines(rows))
 
     output = "\n".join(lines) + "\n"
     results_dir = PROJECT_DIR / "results"
