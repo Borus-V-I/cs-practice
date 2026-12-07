@@ -72,3 +72,18 @@ def plot_distribution(rows, output_dir):
     ax.xaxis.set_major_formatter(FuncFormatter(thousands))
     fig.savefig(output_dir / "distribution.png", dpi=160)
     plt.close(fig)
+
+
+def plot_riders(rows, output_dir):
+    fig, ax = new_chart("Поездки двух групп пользователей за один день",
+                        "Поездки без регистрации", "Поездки с регистрацией")
+    for day_type, label in DAY_TYPES.items():
+        days = [row for row in rows if row["workingday"] == day_type]
+        ax.scatter([row["casual"] for row in days], [row["registered"] for row in days],
+                   s=17, alpha=0.56, color=COLORS[day_type], linewidths=0, label=label)
+    ax.legend(frameon=False)
+    ax.set_xlim(left=0)
+    ax.set_ylim(bottom=0)
+    ax.xaxis.set_major_formatter(FuncFormatter(thousands))
+    fig.savefig(output_dir / "riders.png", dpi=160)
+    plt.close(fig)

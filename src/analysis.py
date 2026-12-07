@@ -3,6 +3,7 @@
 import numpy as np
 
 from load_data import DAY_TYPES, PROJECT_DIR, load_data
+from plots import plot_day_types, plot_distribution, plot_monthly, plot_riders
 
 
 def total_rides(rows):
@@ -108,6 +109,13 @@ def main():
     results_dir.mkdir(exist_ok=True)
     (results_dir / "answers.txt").write_text(output, encoding="utf-8")
     print(output, end="")
+
+    charts_dir = PROJECT_DIR / "charts"
+    charts_dir.mkdir(exist_ok=True)
+    plot_monthly(monthly, charts_dir)
+    plot_day_types(groups, charts_dir)
+    plot_distribution(rows, charts_dir)
+    plot_riders(rows, charts_dir)
 
 
 if __name__ == "__main__":
