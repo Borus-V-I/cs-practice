@@ -19,3 +19,42 @@
 Набор подготовил Hadi Fanaee-T (2013). Данные опубликованы в UCI Machine Learning Repository по лицензии CC BY 4.0. [Карточка и DOI](https://doi.org/10.24432/C5W894) · [Исходный архив](https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip) · [Лицензия](https://creativecommons.org/licenses/by/4.0/)
 
 Связанная публикация — H. Fanaee-T, J. Gama. *Event labeling combining ensemble detectors and background knowledge*. [DOI статьи](https://doi.org/10.1007/s13748-013-0040-3)
+
+## Запуск
+
+Распакуйте архив целиком и откройте терминал в папке `project`, где лежит этот README. Проект проверен на Python 3.12. В Windows выполните команды в PowerShell.
+
+```powershell
+py -m pip install -r requirements.txt
+py src/analysis.py
+```
+
+В Linux или macOS замените `py` на `python3`. После установки NumPy и Matplotlib программа работает без подключения к интернету. Повторный запуск пересоздаёт ответы и все четыре графика из локального CSV.
+
+| Что открыть | Содержимое |
+| --- | --- |
+| [src/load_data.py](src/load_data.py) | Чтение CSV и перевод счётчиков в целые числа |
+| [src/analysis.py](src/analysis.py) | Суммы по месяцам, сравнение типов дня, расчёт дневной доли и блок NumPy |
+| [results/answers.txt](results/answers.txt) | Тот же текст, который выводится в терминале |
+| [По месяцам](charts/monthly.png) · [По типу дня](charts/day_types.png) | Линейный и столбчатый графики |
+| [Распределение](charts/distribution.png) · [Две группы пользователей](charts/riders.png) | Гистограмма и диаграмма рассеяния. Одна точка соответствует одному дню. |
+| [report.md](report.md) | Пять выводов и ограничение данных |
+| [Настройка DataLens](dashboard/README.md) | Формулы, четыре чарта, два фильтра и контрольные числа |
+
+## Что показать на защите
+
+Запустите программу, откройте ответы, затем графики. На графике по типу дня сравниваются средние за день. В выборке 500 рабочих дней и 231 выходной или праздничный, поэтому суммы по этим группам зависят и от числа дней.
+
+Функция `numpy_lines` в [analysis.py](src/analysis.py) берёт из CSV столбец `cnt`. У массива `values` форма `(731,)`. Выражение `values > mean_value` даёт для каждого дня значение True или False. В строке ниже NumPy оставляет числа на позициях True. Таких дней в файле 372.
+
+```python
+above_average = values[values > mean_value]
+```
+
+У таблицы `table` форма `(731, 2)`. В каждой строке стоят `casual` и `registered` за один день. Срез `table[:3, :2]` возвращает первые три строки и оба столбца. Строка `[331, 654]` означает 331 поездку без регистрации и 654 с регистрацией в первый день выборки.
+
+## Дашборд и GitHub
+
+Публичная ссылка и снимок появятся в `dashboard/LINK.txt` и `dashboard/dashboard.png` после публикации в аккаунте DataLens. Чтобы подготовить их, используйте [инструкцию](dashboard/README.md).
+
+История коммитов входит в архив. Из распакованной папки `project` её можно посмотреть командой `git log --oneline`. Для переноса истории на GitHub создайте пустой репозиторий и выполните `git remote add origin https://github.com/ВАШ-ЛОГИН/ВАШ-РЕПОЗИТОРИЙ.git`, затем `git push -u origin main`.
