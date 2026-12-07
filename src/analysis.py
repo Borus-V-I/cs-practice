@@ -43,3 +43,50 @@ def number(value, digits=0):
     if value is None:
         return "—"
     return f"{value:,.{digits}f}".replace(",", " ").replace(".", ",")
+
+
+def analysis_lines(rows, monthly, groups):
+    total = total_rides(rows)
+    leader = max(groups, key=lambda key: groups[key]["per_day"])
+    peak_month = max(monthly, key=monthly.get)
+    lines = [
+        "CAPITAL BIKESHARE | Результаты",
+        "",
+        f"Строк данных (дней): {number(len(rows))}",
+        f"Всего поездок: {number(total)}",
+        f"Среднее число поездок в день: {number(total / len(rows), 2)}",
+        f"Лидер по среднему числу поездок в день: {DAY_TYPES[leader]} "
+        f"({number(groups[leader]['per_day'], 2)})",
+        f"Месяц с наибольшей суммой: {peak_month} ({number(monthly[peak_month])} поездок)",
+        f"Средняя дневная доля поездок без регистрации: {number(mean_casual_share(rows), 2)} %",
+        "",
+        "Сравнение типов дня",
+        "Тип дня | Дней | Всего поездок | Поездок в день | Средняя дневная доля без регистрации",
+    ]
+    for day_type in sorted(groups, reverse=True):
+        group = groups[day_type]
+        lines.append(
+            f"{DAY_TYPES[day_type]} | {number(group['days'])} | {number(group['rides'])} | "
+            f"{number(group['per_day'], 2)} | {number(group['casual_share'], 2)} %"
+        )
+    lines.extend(["", "Поездки по месяцам", "Месяц | Всего поездок"])
+    for month, rides in monthly.items():
+        lines.append(f"{month} | {number(rides)}")
+    return lines
+
+
+def main():
+    rows = load_data()
+    monthly = rides_by_month(rows)
+    groups = day_type_summary(rows)
+    lines = analysis_lines(rows, monthly, groups)
+
+    output = "\n".join(lines) + "\n"
+    results_dir = PROJECT_DIR / "results"
+    results_dir.mkdir(exist_ok=True)
+    (results_dir / "answers.txt").write_text(output, encoding="utf-8")
+    print(output, end="")
+
+
+if __name__ == "__main__":
+    main()
