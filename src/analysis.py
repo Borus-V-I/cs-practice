@@ -48,6 +48,46 @@ def number(value, digits=0):
     return f"{value:,.{digits}f}".replace(",", " ").replace(".", ",")
 
 
+def compare_day_types(groups):
+    """Сравниваем средние, потому что число дней в группах разное."""
+    if 1 not in groups or 0 not in groups:
+        return []
+    work = groups[1]
+    rest = groups[0]
+    difference = work["per_day"] - rest["per_day"]
+    lines = ["", f"Рабочий день минус нерабочий: {number(difference, 2)} поездки в день"]
+    if rest["per_day"] > 0:
+        percent = 100 * difference / rest["per_day"]
+        lines.append(f"Разница относительно нерабочего дня: {number(percent, 2)} %")
+    if work["casual_share"] is not None and rest["casual_share"] is not None:
+        gap = rest["casual_share"] - work["casual_share"]
+        lines.append(f"Доля без регистрации (нерабочий день минус рабочий): {number(gap, 2)} п. п.")
+    return lines
+
+
+def compare_years(monthly):
+    """Сравниваем один и тот же календарный месяц в соседних годах."""
+    years = sorted({key[:4] for key in monthly})
+    lines = []
+    for year in years:
+        months = [key for key in monthly if key[:4] == year]
+        peak = max(months, key=monthly.get)
+        total = sum(monthly[key] for key in months)
+        lines.append(f"{year} | {number(total)} поездок | Максимум: {peak} ({number(monthly[peak])})")
+        previous = str(int(year) - 1)
+        compared = 0
+        growth = 0
+        for key in months:
+            earlier = previous + key[4:]
+            if earlier in monthly:
+                compared += 1
+                if monthly[key] > monthly[earlier]:
+                    growth += 1
+        if compared:
+            lines.append(f"Месяцев с ростом в {year} году по сравнению с {previous}: {growth} из {compared}")
+    return lines
+
+
 def analysis_lines(rows, monthly, groups):
     total = total_rides(rows)
     leader = max(groups, key=lambda key: groups[key]["per_day"])
@@ -72,6 +112,9 @@ def analysis_lines(rows, monthly, groups):
             f"{DAY_TYPES[day_type]} | {number(group['days'])} | {number(group['rides'])} | "
             f"{number(group['per_day'], 2)} | {number(group['casual_share'], 2)} %"
         )
+    lines.extend(compare_day_types(groups))
+    lines.extend(["", "Итоги по годам"])
+    lines.extend(compare_years(monthly))
     lines.extend(["", "Поездки по месяцам", "Месяц | Всего поездок"])
     for month, rides in monthly.items():
         lines.append(f"{month} | {number(rides)}")
