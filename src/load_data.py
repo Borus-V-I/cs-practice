@@ -1,27 +1,15 @@
-"""Чтение ежедневной статистики Capital Bikeshare."""
-
 import csv
 from pathlib import Path
 
-
-PROJECT_DIR = Path(__file__).resolve().parents[1]
-CSV_PATH = PROJECT_DIR / "data" / "source.csv"
-
-DAY_TYPES = {1: "Рабочий день", 0: "Выходной или праздник"}
+# Папка project находится на один уровень выше папки src.
+folder = Path(__file__).resolve().parent.parent
 
 
-def load_data(path=CSV_PATH):
-    """Вернуть по одному словарю на каждую строку CSV."""
+def load_data():
     rows = []
-    with open(path, newline="", encoding="utf-8-sig") as file:
-        for record in csv.DictReader(file):
-            rows.append({
-                "dteday": record["dteday"],
-                "workingday": int(record["workingday"]),
-                "casual": int(record["casual"]),
-                "registered": int(record["registered"]),
-                "cnt": int(record["cnt"]),
-            })
-    if not rows:
-        raise ValueError("CSV не содержит строк данных.")
+    with open(folder / "data/source.csv", encoding="utf-8-sig", newline="") as file:
+        for row in csv.DictReader(file):
+            for name in ["cnt", "casual", "registered", "workingday"]:
+                row[name] = int(row[name])
+            rows.append(row)
     return rows
