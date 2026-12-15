@@ -21,4 +21,10 @@ py src/analysis.py
 
 Программа выводит ответы в терминал, записывает их в [answers.txt](results/answers.txt) и сохраняет четыре графика в [charts](charts/). Выводы собраны в [report.md](report.md).
 
-Для просмотра [дашборда в DataLens](https://datalens.ru/ewo6qxu0lvjix-veloprokat-vashingtona) нужен аккаунт с доступом к воркбуку. В папке `dashboard` лежат [ссылка](dashboard/LINK.txt) и [снимок экрана](dashboard/dashboard.png).
+## Дашборд Yandex DataLens
+
+[Открыть интерактивный дашборд](https://datalens.yandex/ewo6qxu0lvjix?_share_link=public)
+
+Дашборд доступен без авторизации.
+
+[Снимок дашборда](dashboard/dashboard.png)
